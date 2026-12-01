@@ -7,22 +7,22 @@ TITLE = "Atravessar a Rua"
 FPS = 30
 
 # 4 quadros leves para animação rápida sem travar o navegador
+# As imagens já estão no tamanho certo (18% do sprite original), porque o
+# Pygame Zero instalado pelo pip não tem actor.scale e desenharia a formiga
+# e o besouro gigantes.
 frames_formiga = [
-    "formiga_andando_1_3x",
-    "formiga_andando_5_3x",
-    "formiga_andando_9_3x",
-    "formiga_andando_13_3x"
+    "formiga_jogo_1",
+    "formiga_jogo_2",
+    "formiga_jogo_3",
+    "formiga_jogo_4"
 ]
 
 frames_besouro = [
-    "besouro_andando_1_3x",
-    "besouro_andando_5_3x",
-    "besouro_andando_9_3x",
-    "besouro_andando_13_3x"
+    "besouro_jogo_1",
+    "besouro_jogo_2",
+    "besouro_jogo_3",
+    "besouro_jogo_4"
 ]
-
-# Tamanho da formiga e do besouro no jogo (0.15 = menor, 0.22 = maior)
-ESCALA_JOGADOR = 0.18
 
 # Posição inicial do jogador (calçada de baixo)
 INICIO_X = 300
@@ -30,14 +30,11 @@ INICIO_Y = 340
 
 # Cenário: imagem com o tamanho exato da janela (600x400)
 mapa = Actor("mapa_jogo", (300, 200))
-jogador = Actor("formiga_andando_1_3x", (INICIO_X, INICIO_Y), size = (32,32))
-jogador.scale = ESCALA_JOGADOR
+jogador = Actor(frames_formiga[0], (INICIO_X, INICIO_Y))
 
-# Botões visuais no menu
-opcao_formiga = Actor("formiga_andando_1_3x", (200, 210))
-opcao_formiga.scale = 0.7
-opcao_besouro = Actor("besouro_andando_1_3x", (400, 210))
-opcao_besouro.scale = 0.7
+# Botões visuais no menu (imagens já em 70% do tamanho original)
+opcao_formiga = Actor("formiga_menu", (200, 210))
+opcao_besouro = Actor("besouro_menu", (400, 210))
 
 # Nomes curtos das imagens dos veículos (D = vai para a direita, E = esquerda)
 C_D = "carro_vermelho_direita_x2"
@@ -170,7 +167,6 @@ def reiniciar():
     carregar_fase(1)
     voltar_ao_inicio()
     jogador.image = frames_jogador[0]
-    jogador.scale = ESCALA_JOGADOR
 
 
 def draw():
@@ -251,7 +247,6 @@ def update(dt):
                 if quadro_jogador >= 4:
                     quadro_jogador = 0
                 jogador.image = frames_jogador[quadro_jogador]
-                jogador.scale = ESCALA_JOGADOR
 
         # Movimento dos veículos com velocidades variáveis (+10 pts)
         for i in range(len(veiculos)):
@@ -288,7 +283,6 @@ def on_mouse_down(button, pos):
         if opcao_formiga.collidepoint(pos):
             frames_jogador = frames_formiga
             jogador.image = frames_jogador[0]
-            jogador.scale = ESCALA_JOGADOR
             velocidade_jogador = 6
             vidas = 1
             nivel = 1
@@ -297,7 +291,6 @@ def on_mouse_down(button, pos):
         elif opcao_besouro.collidepoint(pos):
             frames_jogador = frames_besouro
             jogador.image = frames_jogador[0]
-            jogador.scale = ESCALA_JOGADOR
             velocidade_jogador = 4
             vidas = 2
             nivel = 1

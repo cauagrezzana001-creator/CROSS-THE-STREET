@@ -180,29 +180,6 @@ cython_debug/
 .cursorignore
 .cursorindexingignore
 
-# Sprites que o jogo nao usa (ficam so no computador, nao vao para o GitHub)
-images/formiga_andando_2_3x.png
-images/formiga_andando_3_3x.png
-images/formiga_andando_4_3x.png
-images/formiga_andando_6_3x.png
-images/formiga_andando_7_3x.png
-images/formiga_andando_8_3x.png
-images/formiga_andando_10_3x.png
-images/formiga_andando_11_3x.png
-images/formiga_andando_12_3x.png
-images/formiga_andando_14_3x.png
-images/formiga_andando_15_3x.png
-images/formiga_andando_16_3x.png
-images/besouro_andando_2_3x.png
-images/besouro_andando_3_3x.png
-images/besouro_andando_4_3x.png
-images/besouro_andando_6_3x.png
-images/besouro_andando_7_3x.png
-images/besouro_andando_8_3x.png
-images/besouro_andando_10_3x.png
-images/besouro_andando_11_3x.png
-images/besouro_andando_12_3x.png
-images/besouro_andando_14_3x.png
-images/besouro_andando_15_3x.png
-images/besouro_andando_16_3x.png
-images/besouro_spritesheet_3x.png
+# Sprites originais em tamanho grande (ficam so no computador, nao vao para o GitHub).
+# O jogo usa as versoes ja reduzidas que estao em images/.
+sprites_originais/

@@ -2,6 +2,10 @@
 
 An arcade street-crossing game inspired by *Frogger* and *Crossy Road*, built in **Python** using **Pygame Zero (`pgzero`)**.
 
+<p align="center">
+  <img src="screenshots/jogando.gif" alt="Gameplay: the ant crossing the street" width="600">
+</p>
+
 ## 🎮 About the Game
 Guide your insect safely from the bottom to the top across busy multi-lane roads. Dodge incoming vehicles at varying speeds and survive all **5 levels** to win!
 
@@ -12,6 +16,26 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 * **Animated Sprites:** Smooth multi-frame walking animations and directional rotation for the characters.
 * **5 Progressive Levels:** Vehicle speed and traffic density scale up as you advance through each stage.
 * **Instant Restart:** Press `R` at any time on the Game Over screen to jump right back to the character selection menu.
+
+## 📸 Screenshots
+
+| Character select | Level 1 – *Rua tranquila* |
+| :---: | :---: |
+| <img src="screenshots/menu.png" width="400"> | <img src="screenshots/fase1.png" width="400"> |
+| **Level 3 – *Motos apressadas*** | **Level 4 – *Corredor de onibus*** |
+| <img src="screenshots/fase3.png" width="400"> | <img src="screenshots/fase4.png" width="400"> |
+| **Level 5 – *Avenida maluca*** | **Victory** |
+| <img src="screenshots/fase5.png" width="400"> | <img src="screenshots/vitoria.png" width="400"> |
+
+## 🚦 Levels
+
+| # | Name | What changes |
+| :---: | --- | --- |
+| 1 | Rua tranquila | Few cars, slow traffic, to learn the controls |
+| 2 | Hora do rush | Three cars per lane at medium speed |
+| 3 | Motos apressadas | Very fast motorcycle lanes mixed with slow lanes |
+| 4 | Corredor de onibus | Long buses and trucks |
+| 5 | Avenida maluca | Everything together, fast and crowded |
 
 ## 🕹️ Controls
 * **Left Mouse Click:** Select your character on the main menu.
@@ -32,6 +56,7 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 ## 📁 Project Structure
 ```
 CROSS-THE-STREET/
-├── main.py      # game code
-└── images/      # sprites used by the game (Pygame Zero loads them from here)
+├── main.py        # game code
+├── images/        # sprites used by the game (Pygame Zero loads them from here)
+└── screenshots/   # pictures used in this README
 ```
