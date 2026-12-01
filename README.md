@@ -10,7 +10,9 @@ An arcade street-crossing game inspired by *Frogger* and *Crossy Road*, built in
 Guide your insect safely from the bottom to the top across busy multi-lane roads. Dodge incoming vehicles at varying speeds and survive all **5 levels** to win!
 
 ### ✨ Features
-* **3 Languages:** The game starts by asking which language you speak — **Português**, **English** or **Español** — and shows every text in that language.
+* **6 Languages:** The game starts by asking which language you speak — **Português**, **English**, **Español**, **Français**, **Italiano** or **Deutsch** — and shows every text in that language.
+* **Sound & Music:** 8-bit background music while you play, plus sounds for crashes, level up, victory and game over. Press `M` to turn the sound on or off.
+* **Time Scoreboard:** A timer on screen while you play, your final time when you win, and your best time since the game was opened.
 * **Playable Character Choice (Mouse Selection):**
   * **Ant (Formiga):** Fast movement speed, **1 Life**.
   * **Beetle (Besouro):** Tanky build with **2 Lives** to survive an extra hit.
@@ -20,17 +22,21 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 
 ## 📸 Screenshots
 
-| Language select | Character select (Português) |
+| Language select | Português |
 | :---: | :---: |
 | <img src="screenshots/idioma.png" width="400"> | <img src="screenshots/menu.png" width="400"> |
-| **Character select (English)** | **Character select (Español)** |
+| **English** | **Español** |
 | <img src="screenshots/menu_en.png" width="400"> | <img src="screenshots/menu_es.png" width="400"> |
-| **Level 1 – *Rua tranquila*** | **Level 3 – *Motos apressadas*** |
-| <img src="screenshots/fase1.png" width="400"> | <img src="screenshots/fase3.png" width="400"> |
-| **Level 4 – *Corredor de onibus*** | **Level 5 – *Avenida maluca*** |
-| <img src="screenshots/fase4.png" width="400"> | <img src="screenshots/fase5.png" width="400"> |
-| **Victory** | **Game Over** |
-| <img src="screenshots/vitoria.png" width="400"> | <img src="screenshots/gameover.png" width="400"> |
+| **Français** | **Italiano** |
+| <img src="screenshots/menu_fr.png" width="400"> | <img src="screenshots/menu_it.png" width="400"> |
+| **Deutsch** | **Level 1 – *Rua tranquila*** |
+| <img src="screenshots/menu_de.png" width="400"> | <img src="screenshots/fase1.png" width="400"> |
+| **Level 3 – *Motos apressadas*** | **Level 4 – *Corredor de onibus*** |
+| <img src="screenshots/fase3.png" width="400"> | <img src="screenshots/fase4.png" width="400"> |
+| **Level 5 – *Avenida maluca*** | **Victory with your time** |
+| <img src="screenshots/fase5.png" width="400"> | <img src="screenshots/vitoria.png" width="400"> |
+| **Game Over** | **Best time on the menu** |
+| <img src="screenshots/gameover.png" width="400"> | <img src="screenshots/menu_com_recorde.png" width="400"> |
 
 ## 🚦 Levels
 
@@ -47,6 +53,7 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 * **Arrow Keys (↑ ↓ ← →):** Move across the lanes to reach the top.
 * **R Key:** Restart the game after a Game Over (your language is kept).
 * **L Key:** On the character menu, go back and change the language.
+* **M Key:** Turn sound and music on or off.
 
 ## 🚀 How to Run Locally
 1. Make sure you have **Python 3** installed.
@@ -64,5 +71,6 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 CROSS-THE-STREET/
 ├── main.py        # game code
 ├── images/        # sprites used by the game (Pygame Zero loads them from here)
+├── sounds/        # sound effects (.wav) and background music (.ogg), made for this game
 └── screenshots/   # pictures used in this README
 ```

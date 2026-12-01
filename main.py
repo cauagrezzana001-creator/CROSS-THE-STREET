@@ -80,6 +80,11 @@ TEXTOS = {
         "de_novo": "Aperte R para jogar de novo",
         "fases": ["Rua tranquila", "Hora do rush", "Motos apressadas",
                   "Corredor de onibus", "Avenida maluca"],
+        "tempo": "Tempo",
+        "seu_tempo": "Seu tempo: {}",
+        "melhor": "Melhor tempo: {}",
+        "recorde": "Novo recorde!",
+        "som": "M = liga/desliga o som",
     },
     "en": {
         "botao": "English",
@@ -101,6 +106,11 @@ TEXTOS = {
         "de_novo": "Press R to play again",
         "fases": ["Quiet street", "Rush hour", "Speedy motorbikes",
                   "Bus lane", "Crazy avenue"],
+        "tempo": "Time",
+        "seu_tempo": "Your time: {}",
+        "melhor": "Best time: {}",
+        "recorde": "New record!",
+        "som": "M = sound on/off",
     },
     "es": {
         "botao": "Espanol",
@@ -122,14 +132,100 @@ TEXTOS = {
         "de_novo": "Pulsa R para jugar otra vez",
         "fases": ["Calle tranquila", "Hora punta", "Motos veloces",
                   "Carril de autobuses", "Avenida loca"],
+        "tempo": "Tiempo",
+        "seu_tempo": "Tu tiempo: {}",
+        "melhor": "Mejor tiempo: {}",
+        "recorde": "Nuevo record!",
+        "som": "M = sonido si/no",
+    },
+    "fr": {
+        "botao": "Francais",
+        "titulo": "TRAVERSER LA RUE",
+        "escolha": "Clique sur un personnage pour choisir:",
+        "formiga": "Fourmi (Rapide)",
+        "besouro": "Scarabee (Fort)",
+        "uma_vida": "1 Vie",
+        "duas_vidas": "2 Vies",
+        "instrucao": "Utilise les FLECHES pour aller en haut! 5 niveaux",
+        "trocar_idioma": "Appuie sur L pour changer de langue",
+        "fase": "Niveau",
+        "vidas": "Vies",
+        "game_over": "PERDU!",
+        "chegou": "Tu es arrive au niveau {}",
+        "reiniciar": "Appuie sur R pour recommencer",
+        "venceu": "TU AS GAGNE!",
+        "passou": "Tu as passe les 5 niveaux!",
+        "de_novo": "Appuie sur R pour rejouer",
+        "fases": ["Rue tranquille", "Heure de pointe", "Motos pressees",
+                  "Couloir de bus", "Avenue folle"],
+        "tempo": "Temps",
+        "seu_tempo": "Ton temps: {}",
+        "melhor": "Meilleur temps: {}",
+        "recorde": "Nouveau record!",
+        "som": "M = son on/off",
+    },
+    "it": {
+        "botao": "Italiano",
+        "titulo": "ATTRAVERSA LA STRADA",
+        "escolha": "Clicca su un personaggio per scegliere:",
+        "formiga": "Formica (Veloce)",
+        "besouro": "Scarabeo (Forte)",
+        "uma_vida": "1 Vita",
+        "duas_vidas": "2 Vite",
+        "instrucao": "Usa le FRECCE per arrivare in cima! 5 livelli",
+        "trocar_idioma": "Premi L per cambiare lingua",
+        "fase": "Livello",
+        "vidas": "Vite",
+        "game_over": "GAME OVER!",
+        "chegou": "Sei arrivato al livello {}",
+        "reiniciar": "Premi R per ricominciare",
+        "venceu": "HAI VINTO!",
+        "passou": "Hai superato i 5 livelli!",
+        "de_novo": "Premi R per giocare ancora",
+        "fases": ["Strada tranquilla", "Ora di punta", "Moto sfreccianti",
+                  "Corsia degli autobus", "Viale pazzo"],
+        "tempo": "Tempo",
+        "seu_tempo": "Il tuo tempo: {}",
+        "melhor": "Tempo migliore: {}",
+        "recorde": "Nuovo record!",
+        "som": "M = audio on/off",
+    },
+    "de": {
+        "botao": "Deutsch",
+        "titulo": "UEBER DIE STRASSE",
+        "escolha": "Klicke auf eine Figur, um sie zu waehlen:",
+        "formiga": "Ameise (Schnell)",
+        "besouro": "Kaefer (Stark)",
+        "uma_vida": "1 Leben",
+        "duas_vidas": "2 Leben",
+        "instrucao": "Mit den PFEILTASTEN nach oben! 5 Level",
+        "trocar_idioma": "Druecke L, um die Sprache zu wechseln",
+        "fase": "Level",
+        "vidas": "Leben",
+        "game_over": "GAME OVER!",
+        "chegou": "Du hast Level {} erreicht",
+        "reiniciar": "Druecke R fuer einen Neustart",
+        "venceu": "GEWONNEN!",
+        "passou": "Du hast alle 5 Level geschafft!",
+        "de_novo": "Druecke R, um nochmal zu spielen",
+        "fases": ["Ruhige Strasse", "Rushhour", "Rasende Motorraeder",
+                  "Busspur", "Verrueckte Allee"],
+        "tempo": "Zeit",
+        "seu_tempo": "Deine Zeit: {}",
+        "melhor": "Bestzeit: {}",
+        "recorde": "Neuer Rekord!",
+        "som": "M = Ton an/aus",
     },
 }
 
-# Botões da tela de idioma: (código do idioma, retângulo do botão)
+# Botões da tela de idioma: (código do idioma, retângulo do botão), em 2 colunas
 botoes_idioma = [
-    ("pt", Rect((200, 140), (200, 50))),
-    ("en", Rect((200, 210), (200, 50))),
-    ("es", Rect((200, 280), (200, 50))),
+    ("pt", Rect((90, 140), (200, 50))),
+    ("en", Rect((310, 140), (200, 50))),
+    ("es", Rect((90, 205), (200, 50))),
+    ("fr", Rect((310, 205), (200, 50))),
+    ("it", Rect((90, 270), (200, 50))),
+    ("de", Rect((310, 270), (200, 50))),
 ]
 idioma = "pt"
 
@@ -137,6 +233,50 @@ idioma = "pt"
 def texto(chave):
     # Devolve o texto da chave no idioma escolhido
     return TEXTOS[idioma][chave]
+
+
+def formatar_tempo(segundos):
+    # 83.4 -> "1:23.4"
+    minutos = int(segundos // 60)
+    resto = segundos - minutos * 60
+    return str(minutos) + ":" + ("0" if resto < 10 else "") + ("%.1f" % resto)
+
+
+# ---------------- SONS ----------------
+# Arquivos na pasta sounds/ (efeitos .wav e música .ogg, feitos para o jogo).
+# Se o computador não tiver saída de som, o jogo continua funcionando, só sem som.
+som_ligado = True
+musica_tocando = False
+
+
+def tocar(nome):
+    if not som_ligado:
+        return
+    try:
+        getattr(sounds, nome).play()
+    except Exception:
+        pass
+
+
+def iniciar_musica():
+    global musica_tocando
+    if not som_ligado or musica_tocando:
+        return
+    try:
+        sounds.musica.set_volume(0.5)
+        sounds.musica.play(-1)  # -1 = repetir sem parar
+        musica_tocando = True
+    except Exception:
+        pass
+
+
+def parar_musica():
+    global musica_tocando
+    musica_tocando = False
+    try:
+        sounds.musica.stop()
+    except Exception:
+        pass
 
 
 fases = [
@@ -202,6 +342,9 @@ quadro_jogador = 0
 contador_animacao = 0
 veiculos = []
 velocidades = []
+tempo_jogo = 0.0          # segundos desde que começou a fase 1
+melhor_tempo = None       # melhor tempo de vitória desde que o jogo foi aberto
+fez_recorde = False
 
 
 def carregar_fase(numero):
@@ -235,6 +378,7 @@ def voltar_ao_inicio():
 
 def reiniciar():
     global estado, nivel, vidas, velocidade_jogador, frames_jogador
+    parar_musica()
     estado = "menu"
     nivel = 1
     vidas = 1
@@ -249,14 +393,15 @@ def draw():
     if estado == "idioma":
         screen.fill("#2E8B57")
         # A pergunta aparece nas três línguas, porque ainda não sabemos qual a pessoa fala
-        screen.draw.text("Qual lingua voce fala?", center=(300, 45), color="white", fontsize=30)
-        screen.draw.text("What language do you speak?", center=(300, 78), color="#FFE4B5", fontsize=24)
-        screen.draw.text("Que idioma hablas?", center=(300, 106), color="#FFE4B5", fontsize=24)
+        screen.draw.text("Qual lingua voce fala?", center=(300, 30), color="white", fontsize=30)
+        screen.draw.text("What language do you speak?   Que idioma hablas?", center=(300, 66), color="#FFE4B5", fontsize=20)
+        screen.draw.text("Quelle langue parles-tu?   Che lingua parli?", center=(300, 89), color="#FFE4B5", fontsize=20)
+        screen.draw.text("Welche Sprache sprichst du?", center=(300, 112), color="#FFE4B5", fontsize=20)
         for codigo, botao in botoes_idioma:
             screen.draw.filled_rect(botao, "#1E5E3A")
             screen.draw.rect(botao, "white")
             screen.draw.text(TEXTOS[codigo]["botao"], center=botao.center, color="white", fontsize=30)
-        screen.draw.text("Clique / Click / Haz clic", center=(300, 365), color="white", fontsize=20)
+        screen.draw.text("Clique / Click / Haz clic / Clique / Clicca / Klicke", center=(300, 360), color="white", fontsize=20)
 
     elif estado == "menu":
         screen.fill("#2E8B57")
@@ -271,8 +416,11 @@ def draw():
         screen.draw.text(texto("besouro"), center=(400, 265), color="white", fontsize=22)
         screen.draw.text(texto("duas_vidas"), center=(400, 290), color="#FFFF00", fontsize=20)
 
-        screen.draw.text(texto("instrucao"), center=(300, 345), color="white", fontsize=20)
-        screen.draw.text(texto("trocar_idioma"), center=(300, 372), color="#FFE4B5", fontsize=18)
+        screen.draw.text(texto("instrucao"), center=(300, 335), color="white", fontsize=20)
+        screen.draw.text(texto("trocar_idioma"), center=(300, 360), color="#FFE4B5", fontsize=18)
+        screen.draw.text(texto("som") + ("  [ON]" if som_ligado else "  [OFF]"), center=(300, 381), color="#FFE4B5", fontsize=18)
+        if melhor_tempo is not None:
+            screen.draw.text(texto("melhor").format(formatar_tempo(melhor_tempo)), center=(300, 313), color="#FFFF00", fontsize=20)
 
     elif estado == "jogando":
         mapa.draw()
@@ -291,6 +439,9 @@ def draw():
         texto_vidas = texto("vidas") + ": " + str(vidas)
         screen.draw.text(texto_vidas, topright=(587, 10), color="black", fontsize=24)
         screen.draw.text(texto_vidas, topright=(585, 8), color="white", fontsize=24)
+        texto_tempo = texto("tempo") + ": " + formatar_tempo(tempo_jogo)
+        screen.draw.text(texto_tempo, topright=(586, 34), color="black", fontsize=22)
+        screen.draw.text(texto_tempo, topright=(585, 33), color="#FFFF00", fontsize=22)
 
     elif estado == "gameover":
         screen.fill("#8B0000")
@@ -300,13 +451,19 @@ def draw():
 
     elif estado == "vitoria":
         screen.fill("#006400")
-        screen.draw.text(texto("venceu"), center=(300, 140), color="white", fontsize=50)
-        screen.draw.text(texto("passou"), center=(300, 200), color="white", fontsize=26)
-        screen.draw.text(texto("de_novo"), center=(300, 250), color="#FFE4B5", fontsize=26)
+        screen.draw.text(texto("venceu"), center=(300, 110), color="white", fontsize=50)
+        screen.draw.text(texto("passou"), center=(300, 165), color="white", fontsize=26)
+        screen.draw.text(texto("seu_tempo").format(formatar_tempo(tempo_jogo)), center=(300, 210), color="#FFFF00", fontsize=30)
+        if fez_recorde:
+            screen.draw.text(texto("recorde"), center=(300, 245), color="#FFFF00", fontsize=24)
+        else:
+            screen.draw.text(texto("melhor").format(formatar_tempo(melhor_tempo)), center=(300, 245), color="white", fontsize=22)
+        screen.draw.text(texto("de_novo"), center=(300, 300), color="#FFE4B5", fontsize=26)
 
 
 def update(dt):
     global estado, nivel, vidas, quadro_jogador, contador_animacao
+    global tempo_jogo, melhor_tempo, fez_recorde
 
     if estado == "jogando":
         # As velocidades foram pensadas para 30 quadros por segundo.
@@ -316,6 +473,7 @@ def update(dt):
         if dt <= 0:
             dt = 1 / FPS
         passo = min(dt, 0.1) * FPS
+        tempo_jogo += dt
         andando = False
 
         if keyboard.left and jogador.x > 25:
@@ -360,8 +518,11 @@ def update(dt):
             if bateu(veiculo):
                 vidas -= 1
                 voltar_ao_inicio()
+                tocar("batida")
                 if vidas <= 0:
                     estado = "gameover"
+                    parar_musica()
+                    tocar("gameover")
                 break
 
         # Passar de fase ao chegar no topo (+10 pts)
@@ -370,17 +531,24 @@ def update(dt):
                 nivel += 1
                 carregar_fase(nivel)
                 voltar_ao_inicio()
+                tocar("fase")
             else:
                 estado = "vitoria"
+                fez_recorde = melhor_tempo is None or tempo_jogo < melhor_tempo
+                if fez_recorde:
+                    melhor_tempo = tempo_jogo
+                parar_musica()
+                tocar("vitoria")
 
 
 def on_mouse_down(button, pos):
-    global estado, vidas, velocidade_jogador, frames_jogador, nivel, idioma
+    global estado, vidas, velocidade_jogador, frames_jogador, nivel, idioma, tempo_jogo
     if estado == "idioma" and button == mouse.LEFT:
         for codigo, botao in botoes_idioma:
             if botao.collidepoint(pos):
                 idioma = codigo
                 estado = "menu"
+                tocar("clique")
         return
     if estado == "menu" and button == mouse.LEFT:
         if opcao_formiga.collidepoint(pos):
@@ -390,7 +558,11 @@ def on_mouse_down(button, pos):
             vidas = 1
             nivel = 1
             carregar_fase(1)
+            voltar_ao_inicio()
+            tempo_jogo = 0.0
             estado = "jogando"
+            tocar("clique")
+            iniciar_musica()
         elif opcao_besouro.collidepoint(pos):
             frames_jogador = frames_besouro
             jogador.image = frames_jogador[0]
@@ -398,16 +570,28 @@ def on_mouse_down(button, pos):
             vidas = 2
             nivel = 1
             carregar_fase(1)
+            voltar_ao_inicio()
+            tempo_jogo = 0.0
             estado = "jogando"
+            tocar("clique")
+            iniciar_musica()
 
 
 def on_key_down(key):
-    global estado
+    global estado, som_ligado
     if key == keys.R:
         reiniciar()
     elif key == keys.L and estado == "menu":
         # Volta para a tela que pergunta o idioma
         estado = "idioma"
+    elif key == keys.M:
+        # Liga/desliga todos os sons e a música
+        som_ligado = not som_ligado
+        if som_ligado:
+            if estado == "jogando":
+                iniciar_musica()
+        else:
+            parar_musica()
 
 
 carregar_fase(1)
