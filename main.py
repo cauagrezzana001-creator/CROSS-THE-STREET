@@ -3,7 +3,7 @@
 WIDTH = 600
 HEIGHT = 400
 
-TITLE = "Atravessar a Rua"
+TITLE = "Atravessar a Rua - Cross the Street"
 FPS = 30
 
 # 4 quadros leves para animação rápida sem travar o navegador
@@ -68,7 +68,7 @@ TEXTOS = {
         "besouro": "Besouro (Forte)",
         "uma_vida": "1 Vida",
         "duas_vidas": "2 Vidas",
-        "instrucao": "Use as SETAS para atravessar ate o topo! 5 fases",
+        "instrucao": "Use as SETAS ou W A S D para chegar ao topo! 5 fases",
         "trocar_idioma": "Aperte L para trocar o idioma",
         "fase": "Fase",
         "vidas": "Vidas",
@@ -94,7 +94,7 @@ TEXTOS = {
         "besouro": "Beetle (Strong)",
         "uma_vida": "1 Life",
         "duas_vidas": "2 Lives",
-        "instrucao": "Use the ARROW KEYS to reach the top! 5 levels",
+        "instrucao": "Use the ARROW KEYS or W A S D to reach the top! 5 levels",
         "trocar_idioma": "Press L to change the language",
         "fase": "Level",
         "vidas": "Lives",
@@ -120,7 +120,7 @@ TEXTOS = {
         "besouro": "Escarabajo (Fuerte)",
         "uma_vida": "1 Vida",
         "duas_vidas": "2 Vidas",
-        "instrucao": "Usa las FLECHAS para llegar arriba! 5 niveles",
+        "instrucao": "Usa las FLECHAS o W A S D para llegar arriba! 5 niveles",
         "trocar_idioma": "Pulsa L para cambiar el idioma",
         "fase": "Nivel",
         "vidas": "Vidas",
@@ -146,7 +146,7 @@ TEXTOS = {
         "besouro": "Scarabee (Fort)",
         "uma_vida": "1 Vie",
         "duas_vidas": "2 Vies",
-        "instrucao": "Utilise les FLECHES pour aller en haut! 5 niveaux",
+        "instrucao": "Utilise les FLECHES ou W A S D pour aller en haut! 5 niveaux",
         "trocar_idioma": "Appuie sur L pour changer de langue",
         "fase": "Niveau",
         "vidas": "Vies",
@@ -172,7 +172,7 @@ TEXTOS = {
         "besouro": "Scarabeo (Forte)",
         "uma_vida": "1 Vita",
         "duas_vidas": "2 Vite",
-        "instrucao": "Usa le FRECCE per arrivare in cima! 5 livelli",
+        "instrucao": "Usa le FRECCE o W A S D per arrivare in cima! 5 livelli",
         "trocar_idioma": "Premi L per cambiare lingua",
         "fase": "Livello",
         "vidas": "Vite",
@@ -198,7 +198,7 @@ TEXTOS = {
         "besouro": "Kaefer (Stark)",
         "uma_vida": "1 Leben",
         "duas_vidas": "2 Leben",
-        "instrucao": "Mit den PFEILTASTEN nach oben! 5 Level",
+        "instrucao": "Mit PFEILTASTEN oder W A S D nach oben! 5 Level",
         "trocar_idioma": "Druecke L, um die Sprache zu wechseln",
         "fase": "Level",
         "vidas": "Leben",
@@ -392,7 +392,7 @@ def reiniciar():
 def draw():
     if estado == "idioma":
         screen.fill("#2E8B57")
-        # A pergunta aparece nas três línguas, porque ainda não sabemos qual a pessoa fala
+        # A pergunta aparece em todas as línguas, porque ainda não sabemos qual a pessoa fala
         screen.draw.text("Qual lingua voce fala?", center=(300, 30), color="white", fontsize=30)
         screen.draw.text("What language do you speak?   Que idioma hablas?", center=(300, 66), color="#FFE4B5", fontsize=20)
         screen.draw.text("Quelle langue parles-tu?   Che lingua parli?", center=(300, 89), color="#FFE4B5", fontsize=20)
@@ -476,19 +476,20 @@ def update(dt):
         tempo_jogo += dt
         andando = False
 
-        if keyboard.left and jogador.x > 25:
+        # Setas ou W A S D movem o personagem
+        if (keyboard.left or keyboard.a) and jogador.x > 25:
             jogador.x -= velocidade_jogador * passo
             jogador.angle = 90
             andando = True
-        elif keyboard.right and jogador.x < 575:
+        elif (keyboard.right or keyboard.d) and jogador.x < 575:
             jogador.x += velocidade_jogador * passo
             jogador.angle = -90
             andando = True
-        elif keyboard.up and jogador.y > 40:
+        elif (keyboard.up or keyboard.w) and jogador.y > 40:
             jogador.y -= velocidade_jogador * passo
             jogador.angle = 0
             andando = True
-        elif keyboard.down and jogador.y < 375:
+        elif (keyboard.down or keyboard.s) and jogador.y < 375:
             jogador.y += velocidade_jogador * passo
             jogador.angle = 180
             andando = True
@@ -579,7 +580,8 @@ def on_mouse_down(button, pos):
 
 def on_key_down(key):
     global estado, som_ligado
-    if key == keys.R:
+    if key == keys.R and estado != "idioma":
+        # R não faz nada na tela de idioma (a pessoa ainda precisa escolher a língua)
         reiniciar()
     elif key == keys.L and estado == "menu":
         # Volta para a tela que pergunta o idioma

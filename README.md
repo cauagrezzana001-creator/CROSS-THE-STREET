@@ -1,24 +1,65 @@
-# 🐜 Atravessar a Rua (Street Crossing Remake)
+<h1 align="center">🐜 Atravessar a Rua — Cross the Street</h1>
 
-An arcade street-crossing game inspired by *Frogger* and *Crossy Road*, built in **Python** using **Pygame Zero (`pgzero`)**.
+<p align="center">
+  <b>A pixel-art arcade game in Python where a tiny ant (or a tough beetle) has to survive five busy roads.</b><br>
+  Inspired by <i>Frogger</i> and <i>Crossy Road</i> · made with <a href="https://pygame-zero.readthedocs.io/">Pygame Zero</a>
+</p>
+
+<p align="center">
+  <img alt="Python 3" src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white">
+  <img alt="Pygame Zero" src="https://img.shields.io/badge/Pygame%20Zero-1.2-2E8B57">
+  <img alt="6 languages" src="https://img.shields.io/badge/languages-6-orange">
+  <img alt="Platforms" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey">
+</p>
 
 <p align="center">
   <img src="screenshots/jogando.gif" alt="Gameplay: the ant crossing the street" width="600">
 </p>
 
-## 🎮 About the Game
-Guide your insect safely from the bottom to the top across busy multi-lane roads. Dodge incoming vehicles at varying speeds and survive all **5 levels** to win!
+## ⚡ Play in 1 minute
 
-### ✨ Features
-* **6 Languages:** The game starts by asking which language you speak — **Português**, **English**, **Español**, **Français**, **Italiano** or **Deutsch** — and shows every text in that language.
-* **Sound & Music:** 8-bit background music while you play, plus sounds for crashes, level up, victory and game over. Press `M` to turn the sound on or off.
-* **Time Scoreboard:** A timer on screen while you play, your final time when you win, and your best time since the game was opened.
-* **Playable Character Choice (Mouse Selection):**
-  * **Ant (Formiga):** Fast movement speed, **1 Life**.
-  * **Beetle (Besouro):** Tanky build with **2 Lives** to survive an extra hit.
-* **Animated Sprites:** Smooth multi-frame walking animations and directional rotation for the characters.
-* **5 Progressive Levels:** Vehicle speed and traffic density scale up as you advance through each stage.
-* **Instant Restart:** Press `R` at any time on the Game Over screen to jump right back to the character selection menu.
+You only need **Python 3** ([download](https://www.python.org/downloads/) — on Windows, tick **"Add python.exe to PATH"** in the installer).
+
+```bash
+git clone https://github.com/cauagrezzana001-creator/CROSS-THE-STREET.git
+cd CROSS-THE-STREET
+pip install -r requirements.txt
+pgzrun main.py
+```
+
+No Git? Click the green **Code** button above → **Download ZIP**, unzip it, open a terminal in the folder and run the last two commands.
+
+> If `pgzrun` is not found, use `python -m pgzero main.py` instead.
+
+## ✨ Features
+
+* 🐜 **Two characters:** the **Ant** is fast but has **1 life**; the **Beetle** is slower but has **2 lives**.
+* 🚦 **5 levels** that get harder: more lanes, faster cars, speeding motorbikes, long buses and trucks.
+* 🌍 **6 languages:** the game starts by asking which language you speak — **Português**, **English**, **Español**, **Français**, **Italiano** or **Deutsch** — and every text follows your choice.
+* 🎵 **8-bit music and sound effects** made for this game: crashes, level up, victory and game over. Press `M` to mute.
+* ⏱️ **Time scoreboard:** a timer while you play, your final time when you win, and your best time of the session. Can you beat **0:19**?
+* 🎮 **Arrow keys or W A S D**, with walking animation and rotation.
+* 🖥️ Same game speed on any computer (30, 60 or 144 FPS).
+
+## 🕹️ Controls
+
+| Key | Action |
+| :---: | --- |
+| **Mouse click** | Choose your language, then your character |
+| **← ↑ → ↓** or **W A S D** | Move |
+| **R** | Restart after Game Over or victory (keeps your language) |
+| **L** | On the character menu, change the language |
+| **M** | Sound and music on/off |
+
+## 🚦 Levels
+
+| # | Name | What changes |
+| :---: | --- | --- |
+| 1 | Rua tranquila *(Quiet street)* | Few cars, slow traffic, to learn the controls |
+| 2 | Hora do rush *(Rush hour)* | Three cars per lane at medium speed |
+| 3 | Motos apressadas *(Speedy motorbikes)* | Very fast motorbike lanes mixed with slow lanes |
+| 4 | Corredor de onibus *(Bus lane)* | Long buses and trucks |
+| 5 | Avenida maluca *(Crazy avenue)* | Everything together, fast and crowded |
 
 ## 📸 Screenshots
 
@@ -38,39 +79,29 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 | **Game Over** | **Best time on the menu** |
 | <img src="screenshots/gameover.png" width="400"> | <img src="screenshots/menu_com_recorde.png" width="400"> |
 
-## 🚦 Levels
+## 🤝 Contributing
 
-| # | Name | What changes |
-| :---: | --- | --- |
-| 1 | Rua tranquila | Few cars, slow traffic, to learn the controls |
-| 2 | Hora do rush | Three cars per lane at medium speed |
-| 3 | Motos apressadas | Very fast motorcycle lanes mixed with slow lanes |
-| 4 | Corredor de onibus | Long buses and trucks |
-| 5 | Avenida maluca | Everything together, fast and crowded |
+Ideas and pull requests are welcome! Some easy ways to help:
 
-## 🕹️ Controls
-* **Left Mouse Click:** Choose your language, then your character.
-* **Arrow Keys (↑ ↓ ← →):** Move across the lanes to reach the top.
-* **R Key:** Restart the game after a Game Over (your language is kept).
-* **L Key:** On the character menu, go back and change the language.
-* **M Key:** Turn sound and music on or off.
-
-## 🚀 How to Run Locally
-1. Make sure you have **Python 3** installed.
-2. Install Pygame Zero:
-   ```bash
-   pip install pgzero
-   ```
-3. In the project folder, start the game:
-   ```bash
-   pgzrun main.py
-   ```
+* 🌍 **Add your language:** copy one block of the `TEXTOS` dictionary in `main.py`, translate it, and add a button to `botoes_idioma`.
+* 🚗 **Create a new level:** each level in `fases` is just a list of lanes `(y, speed, vehicles)`.
+* 🐞 **Found a bug?** Open an issue describing what happened.
 
 ## 📁 Project Structure
+
 ```
 CROSS-THE-STREET/
-├── main.py        # game code
-├── images/        # sprites used by the game (Pygame Zero loads them from here)
-├── sounds/        # sound effects (.wav) and background music (.ogg), made for this game
-└── screenshots/   # pictures used in this README
+├── main.py            # the whole game (commented in Portuguese)
+├── requirements.txt   # pgzero
+├── images/            # sprites used by the game (Pygame Zero loads them from here)
+├── sounds/            # sound effects (.wav) and background music (.ogg), made for this game
+└── screenshots/       # pictures used in this README
 ```
+
+---
+
+### 🇧🇷 Em português
+
+Jogo de arcade feito em Python com Pygame Zero: leve a formiga (rápida, 1 vida) ou o besouro (forte, 2 vidas) até o outro lado de ruas cada vez mais movimentadas, em 5 fases. O jogo tem 6 idiomas, música 8-bit, efeitos sonoros e placar de tempo. Para jogar: instale o Python 3, rode `pip install -r requirements.txt` e depois `pgzrun main.py` na pasta do projeto. Use as setas ou W A S D para andar.
+
+<p align="center">⭐ If you had fun, leave a star — it helps other people find the game!</p>
