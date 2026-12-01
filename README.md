@@ -10,6 +10,7 @@ An arcade street-crossing game inspired by *Frogger* and *Crossy Road*, built in
 Guide your insect safely from the bottom to the top across busy multi-lane roads. Dodge incoming vehicles at varying speeds and survive all **5 levels** to win!
 
 ### ✨ Features
+* **3 Languages:** The game starts by asking which language you speak — **Português**, **English** or **Español** — and shows every text in that language.
 * **Playable Character Choice (Mouse Selection):**
   * **Ant (Formiga):** Fast movement speed, **1 Life**.
   * **Beetle (Besouro):** Tanky build with **2 Lives** to survive an extra hit.
@@ -19,13 +20,17 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 
 ## 📸 Screenshots
 
-| Character select | Level 1 – *Rua tranquila* |
+| Language select | Character select (Português) |
 | :---: | :---: |
-| <img src="screenshots/menu.png" width="400"> | <img src="screenshots/fase1.png" width="400"> |
-| **Level 3 – *Motos apressadas*** | **Level 4 – *Corredor de onibus*** |
-| <img src="screenshots/fase3.png" width="400"> | <img src="screenshots/fase4.png" width="400"> |
-| **Level 5 – *Avenida maluca*** | **Victory** |
-| <img src="screenshots/fase5.png" width="400"> | <img src="screenshots/vitoria.png" width="400"> |
+| <img src="screenshots/idioma.png" width="400"> | <img src="screenshots/menu.png" width="400"> |
+| **Character select (English)** | **Character select (Español)** |
+| <img src="screenshots/menu_en.png" width="400"> | <img src="screenshots/menu_es.png" width="400"> |
+| **Level 1 – *Rua tranquila*** | **Level 3 – *Motos apressadas*** |
+| <img src="screenshots/fase1.png" width="400"> | <img src="screenshots/fase3.png" width="400"> |
+| **Level 4 – *Corredor de onibus*** | **Level 5 – *Avenida maluca*** |
+| <img src="screenshots/fase4.png" width="400"> | <img src="screenshots/fase5.png" width="400"> |
+| **Victory** | **Game Over** |
+| <img src="screenshots/vitoria.png" width="400"> | <img src="screenshots/gameover.png" width="400"> |
 
 ## 🚦 Levels
 
@@ -38,9 +43,10 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 | 5 | Avenida maluca | Everything together, fast and crowded |
 
 ## 🕹️ Controls
-* **Left Mouse Click:** Select your character on the main menu.
+* **Left Mouse Click:** Choose your language, then your character.
 * **Arrow Keys (↑ ↓ ← →):** Move across the lanes to reach the top.
-* **R Key:** Restart the game after a Game Over.
+* **R Key:** Restart the game after a Game Over (your language is kept).
+* **L Key:** On the character menu, go back and change the language.
 
 ## 🚀 How to Run Locally
 1. Make sure you have **Python 3** installed.

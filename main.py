@@ -55,13 +55,89 @@ M_E = "moto_azul_esquerda_x2"
 # Velocidade positiva = vai para a direita, negativa = para a esquerda.
 # Todas as fases foram calculadas para dar tempo de passar
 # tanto com a formiga (rápida) quanto com o besouro (lento).
-nomes_fases = [
-    "Rua tranquila",
-    "Hora do rush",
-    "Motos apressadas",
-    "Corredor de onibus",
-    "Avenida maluca",
+# ---------------- IDIOMAS ----------------
+# Todos os textos do jogo, em cada idioma. O jogo começa perguntando
+# qual língua a pessoa fala e depois usa só os textos dessa língua.
+# (Sem acentos, como no resto do jogo, para funcionar em qualquer fonte.)
+TEXTOS = {
+    "pt": {
+        "botao": "Portugues",
+        "titulo": "ATRAVESSAR A RUA",
+        "escolha": "Clique no personagem para escolher:",
+        "formiga": "Formiga (Rapida)",
+        "besouro": "Besouro (Forte)",
+        "uma_vida": "1 Vida",
+        "duas_vidas": "2 Vidas",
+        "instrucao": "Use as SETAS para atravessar ate o topo! 5 fases",
+        "trocar_idioma": "Aperte L para trocar o idioma",
+        "fase": "Fase",
+        "vidas": "Vidas",
+        "game_over": "GAME OVER!",
+        "chegou": "Voce chegou ate a fase {}",
+        "reiniciar": "Aperte R para reiniciar",
+        "venceu": "VOCE VENCEU!",
+        "passou": "Passou pelas 5 fases!",
+        "de_novo": "Aperte R para jogar de novo",
+        "fases": ["Rua tranquila", "Hora do rush", "Motos apressadas",
+                  "Corredor de onibus", "Avenida maluca"],
+    },
+    "en": {
+        "botao": "English",
+        "titulo": "CROSS THE STREET",
+        "escolha": "Click a character to choose:",
+        "formiga": "Ant (Fast)",
+        "besouro": "Beetle (Strong)",
+        "uma_vida": "1 Life",
+        "duas_vidas": "2 Lives",
+        "instrucao": "Use the ARROW KEYS to reach the top! 5 levels",
+        "trocar_idioma": "Press L to change the language",
+        "fase": "Level",
+        "vidas": "Lives",
+        "game_over": "GAME OVER!",
+        "chegou": "You reached level {}",
+        "reiniciar": "Press R to restart",
+        "venceu": "YOU WIN!",
+        "passou": "You beat all 5 levels!",
+        "de_novo": "Press R to play again",
+        "fases": ["Quiet street", "Rush hour", "Speedy motorbikes",
+                  "Bus lane", "Crazy avenue"],
+    },
+    "es": {
+        "botao": "Espanol",
+        "titulo": "CRUZAR LA CALLE",
+        "escolha": "Haz clic en un personaje para elegir:",
+        "formiga": "Hormiga (Rapida)",
+        "besouro": "Escarabajo (Fuerte)",
+        "uma_vida": "1 Vida",
+        "duas_vidas": "2 Vidas",
+        "instrucao": "Usa las FLECHAS para llegar arriba! 5 niveles",
+        "trocar_idioma": "Pulsa L para cambiar el idioma",
+        "fase": "Nivel",
+        "vidas": "Vidas",
+        "game_over": "FIN DEL JUEGO!",
+        "chegou": "Llegaste al nivel {}",
+        "reiniciar": "Pulsa R para reiniciar",
+        "venceu": "GANASTE!",
+        "passou": "Superaste los 5 niveles!",
+        "de_novo": "Pulsa R para jugar otra vez",
+        "fases": ["Calle tranquila", "Hora punta", "Motos veloces",
+                  "Carril de autobuses", "Avenida loca"],
+    },
+}
+
+# Botões da tela de idioma: (código do idioma, retângulo do botão)
+botoes_idioma = [
+    ("pt", Rect((200, 140), (200, 50))),
+    ("en", Rect((200, 210), (200, 50))),
+    ("es", Rect((200, 280), (200, 50))),
 ]
+idioma = "pt"
+
+
+def texto(chave):
+    # Devolve o texto da chave no idioma escolhido
+    return TEXTOS[idioma][chave]
+
 
 fases = [
     # Fase 1: poucos carros e devagar, para aprender
@@ -117,7 +193,7 @@ TOTAL_FASES = len(fases)
 VOLTA = WIDTH + 200
 
 # Variáveis
-estado = "menu"
+estado = "idioma"
 nivel = 1
 vidas = 1
 velocidade_jogador = 5
@@ -170,20 +246,33 @@ def reiniciar():
 
 
 def draw():
-    if estado == "menu":
+    if estado == "idioma":
         screen.fill("#2E8B57")
-        screen.draw.text("ATRAVESSAR A RUA", center=(300, 60), color="white", fontsize=42)
-        screen.draw.text("Clique no personagem para escolher:", center=(300, 120), color="#FFE4B5", fontsize=24)
+        # A pergunta aparece nas três línguas, porque ainda não sabemos qual a pessoa fala
+        screen.draw.text("Qual lingua voce fala?", center=(300, 45), color="white", fontsize=30)
+        screen.draw.text("What language do you speak?", center=(300, 78), color="#FFE4B5", fontsize=24)
+        screen.draw.text("Que idioma hablas?", center=(300, 106), color="#FFE4B5", fontsize=24)
+        for codigo, botao in botoes_idioma:
+            screen.draw.filled_rect(botao, "#1E5E3A")
+            screen.draw.rect(botao, "white")
+            screen.draw.text(TEXTOS[codigo]["botao"], center=botao.center, color="white", fontsize=30)
+        screen.draw.text("Clique / Click / Haz clic", center=(300, 365), color="white", fontsize=20)
+
+    elif estado == "menu":
+        screen.fill("#2E8B57")
+        screen.draw.text(texto("titulo"), center=(300, 60), color="white", fontsize=42)
+        screen.draw.text(texto("escolha"), center=(300, 120), color="#FFE4B5", fontsize=24)
 
         opcao_formiga.draw()
-        screen.draw.text("Formiga (Rapida)", center=(200, 265), color="white", fontsize=22)
-        screen.draw.text("1 Vida", center=(200, 290), color="#FFFF00", fontsize=20)
+        screen.draw.text(texto("formiga"), center=(200, 265), color="white", fontsize=22)
+        screen.draw.text(texto("uma_vida"), center=(200, 290), color="#FFFF00", fontsize=20)
 
         opcao_besouro.draw()
-        screen.draw.text("Besouro (Forte)", center=(400, 265), color="white", fontsize=22)
-        screen.draw.text("2 Vidas", center=(400, 290), color="#FFFF00", fontsize=20)
+        screen.draw.text(texto("besouro"), center=(400, 265), color="white", fontsize=22)
+        screen.draw.text(texto("duas_vidas"), center=(400, 290), color="#FFFF00", fontsize=20)
 
-        screen.draw.text("Use as SETAS para atravessar ate o topo! 5 fases", center=(300, 355), color="white", fontsize=20)
+        screen.draw.text(texto("instrucao"), center=(300, 345), color="white", fontsize=20)
+        screen.draw.text(texto("trocar_idioma"), center=(300, 372), color="#FFE4B5", fontsize=18)
 
     elif estado == "jogando":
         mapa.draw()
@@ -193,26 +282,27 @@ def draw():
         jogador.draw()
 
         # Placar com sombra preta
-        texto_fase = "Fase " + str(nivel) + "/" + str(TOTAL_FASES)
+        texto_fase = texto("fase") + " " + str(nivel) + "/" + str(TOTAL_FASES)
         screen.draw.text(texto_fase, topleft=(17, 10), color="black", fontsize=24)
         screen.draw.text(texto_fase, topleft=(15, 8), color="white", fontsize=24)
-        nome = nomes_fases[nivel - 1]
+        nome = texto("fases")[nivel - 1]
         screen.draw.text(nome, center=(302, 20), color="black", fontsize=24)
         screen.draw.text(nome, center=(300, 18), color="#FFE4B5", fontsize=24)
-        screen.draw.text("Vidas: " + str(vidas), topright=(587, 10), color="black", fontsize=24)
-        screen.draw.text("Vidas: " + str(vidas), topright=(585, 8), color="white", fontsize=24)
+        texto_vidas = texto("vidas") + ": " + str(vidas)
+        screen.draw.text(texto_vidas, topright=(587, 10), color="black", fontsize=24)
+        screen.draw.text(texto_vidas, topright=(585, 8), color="white", fontsize=24)
 
     elif estado == "gameover":
         screen.fill("#8B0000")
-        screen.draw.text("GAME OVER!", center=(300, 140), color="white", fontsize=50)
-        screen.draw.text("Voce chegou ate a fase " + str(nivel), center=(300, 200), color="white", fontsize=26)
-        screen.draw.text("Aperte R para reiniciar", center=(300, 250), color="#FFE4B5", fontsize=26)
+        screen.draw.text(texto("game_over"), center=(300, 140), color="white", fontsize=50)
+        screen.draw.text(texto("chegou").format(nivel), center=(300, 200), color="white", fontsize=26)
+        screen.draw.text(texto("reiniciar"), center=(300, 250), color="#FFE4B5", fontsize=26)
 
     elif estado == "vitoria":
         screen.fill("#006400")
-        screen.draw.text("VOCE VENCEU!", center=(300, 140), color="white", fontsize=50)
-        screen.draw.text("Passou pelas 5 fases!", center=(300, 200), color="white", fontsize=26)
-        screen.draw.text("Aperte R para jogar de novo", center=(300, 250), color="#FFE4B5", fontsize=26)
+        screen.draw.text(texto("venceu"), center=(300, 140), color="white", fontsize=50)
+        screen.draw.text(texto("passou"), center=(300, 200), color="white", fontsize=26)
+        screen.draw.text(texto("de_novo"), center=(300, 250), color="#FFE4B5", fontsize=26)
 
 
 def update(dt):
@@ -285,7 +375,13 @@ def update(dt):
 
 
 def on_mouse_down(button, pos):
-    global estado, vidas, velocidade_jogador, frames_jogador, nivel
+    global estado, vidas, velocidade_jogador, frames_jogador, nivel, idioma
+    if estado == "idioma" and button == mouse.LEFT:
+        for codigo, botao in botoes_idioma:
+            if botao.collidepoint(pos):
+                idioma = codigo
+                estado = "menu"
+        return
     if estado == "menu" and button == mouse.LEFT:
         if opcao_formiga.collidepoint(pos):
             frames_jogador = frames_formiga
@@ -306,8 +402,12 @@ def on_mouse_down(button, pos):
 
 
 def on_key_down(key):
+    global estado
     if key == keys.R:
         reiniciar()
+    elif key == keys.L and estado == "menu":
+        # Volta para a tela que pergunta o idioma
+        estado = "idioma"
 
 
 carregar_fase(1)
