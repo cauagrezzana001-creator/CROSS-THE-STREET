@@ -219,28 +219,35 @@ def update(dt):
     global estado, nivel, vidas, quadro_jogador, contador_animacao
 
     if estado == "jogando":
+        # As velocidades foram pensadas para 30 quadros por segundo.
+        # "passo" ajusta o movimento ao tempo real do quadro (dt), para o
+        # jogo ter a mesma velocidade a 30 FPS, a 60 FPS (Pygame Zero no
+        # computador) ou em qualquer outra taxa.
+        if dt <= 0:
+            dt = 1 / FPS
+        passo = min(dt, 0.1) * FPS
         andando = False
 
         if keyboard.left and jogador.x > 25:
-            jogador.x -= velocidade_jogador
+            jogador.x -= velocidade_jogador * passo
             jogador.angle = 90
             andando = True
         elif keyboard.right and jogador.x < 575:
-            jogador.x += velocidade_jogador
+            jogador.x += velocidade_jogador * passo
             jogador.angle = -90
             andando = True
         elif keyboard.up and jogador.y > 40:
-            jogador.y -= velocidade_jogador
+            jogador.y -= velocidade_jogador * passo
             jogador.angle = 0
             andando = True
         elif keyboard.down and jogador.y < 375:
-            jogador.y += velocidade_jogador
+            jogador.y += velocidade_jogador * passo
             jogador.angle = 180
             andando = True
 
         # Troca de sprite leve (+10 pts)
         if andando:
-            contador_animacao += 1
+            contador_animacao += passo
             if contador_animacao >= 4:
                 contador_animacao = 0
                 quadro_jogador += 1
@@ -252,7 +259,7 @@ def update(dt):
         for i in range(len(veiculos)):
             veiculo = veiculos[i]
             vel = velocidades[i]
-            veiculo.x += vel
+            veiculo.x += vel * passo
             if vel > 0 and veiculo.x > WIDTH + 100:
                 veiculo.x -= VOLTA
             elif vel < 0 and veiculo.x < -100:
