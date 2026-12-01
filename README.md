@@ -23,3 +23,15 @@ Guide your insect safely from the bottom to the top across busy multi-lane roads
 2. Install Pygame Zero:
    ```bash
    pip install pgzero
+   ```
+3. In the project folder, start the game:
+   ```bash
+   pgzrun main.py
+   ```
+
+## 📁 Project Structure
+```
+CROSS-THE-STREET/
+├── main.py      # game code
+└── images/      # sprites used by the game (Pygame Zero loads them from here)
+```
