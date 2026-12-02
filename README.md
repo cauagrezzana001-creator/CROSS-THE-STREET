@@ -10,6 +10,7 @@
   <img alt="Pygame Zero" src="https://img.shields.io/badge/Pygame%20Zero-1.2-2E8B57">
   <img alt="6 languages" src="https://img.shields.io/badge/languages-6-orange">
   <img alt="Platforms" src="https://img.shields.io/badge/runs%20on-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue">
 </p>
 
 <p align="center">
@@ -93,10 +94,15 @@ Ideas and pull requests are welcome! Some easy ways to help:
 CROSS-THE-STREET/
 ├── main.py            # the whole game (commented in Portuguese)
 ├── requirements.txt   # pgzero
+├── LICENSE            # MIT
 ├── images/            # sprites used by the game (Pygame Zero loads them from here)
 ├── sounds/            # sound effects (.wav) and background music (.ogg), made for this game
 └── screenshots/       # pictures used in this README
 ```
+
+## 📜 License
+
+[MIT](LICENSE) — free to play, study, modify and share. The sprites were created with the help of AI; the music and sound effects were generated in code for this project.
 
 ---
 
