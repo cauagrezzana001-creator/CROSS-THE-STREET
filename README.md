@@ -1,7 +1,7 @@
 <h1 align="center">🐜 Atravessar a Rua — Cross the Street</h1>
 
 <p align="center">
-  <b>A pixel-art arcade game in Python where a tiny ant (or a tough beetle) has to survive five busy roads.</b><br>
+  <b>A pixel-art arcade game in Python where a tiny ant (or a tough beetle) has to survive eight busy roads.</b><br>
   Inspired by <i>Frogger</i> and <i>Crossy Road</i> · made with <a href="https://pygame-zero.readthedocs.io/">Pygame Zero</a>
 </p>
 
@@ -35,10 +35,10 @@ No Git? Click the green **Code** button above → **Download ZIP**, unzip it, op
 ## ✨ Features
 
 * 🐜 **Two characters:** the **Ant** is fast but has **1 life**; the **Beetle** is slower but has **2 lives**.
-* 🚦 **5 levels** that get harder: more lanes, faster cars, speeding motorbikes, long buses and trucks.
+* 🚦 **8 levels** that get harder: faster cars, speeding motorbikes, long buses and trucks, a traffic jam, wrong-way lanes and a final avenue.
 * 🌍 **6 languages:** the game starts by asking which language you speak — **Português**, **English**, **Español**, **Français**, **Italiano** or **Deutsch** — and every text follows your choice.
 * 🎵 **8-bit music and sound effects** made for this game: crashes, level up, victory and game over. Press `M` to mute.
-* ⏱️ **Time scoreboard:** a timer while you play, your final time when you win, and your best time of the session. Can you beat **0:19**?
+* ⏱️ **Time scoreboard:** a timer while you play, your final time when you win, and your best time of the session. Can you beat **0:30**?
 * 🎮 **Arrow keys or W A S D**, with walking animation and rotation.
 * 🖥️ Same game speed on any computer (30, 60 or 144 FPS).
 
@@ -61,6 +61,9 @@ No Git? Click the green **Code** button above → **Download ZIP**, unzip it, op
 | 3 | Motos apressadas *(Speedy motorbikes)* | Very fast motorbike lanes mixed with slow lanes |
 | 4 | Corredor de onibus *(Bus lane)* | Long buses and trucks |
 | 5 | Avenida maluca *(Crazy avenue)* | Everything together, fast and crowded |
+| 6 | Engarrafamento *(Traffic jam)* | Slow cars packed bumper to bumper — find the tiny gaps |
+| 7 | Contramao *(Wrong way)* | Lanes switch direction with very different speeds |
+| 8 | Avenida final *(Final avenue)* | The final challenge: fast traffic in every lane |
 
 ## 📸 Screenshots
 
@@ -75,10 +78,14 @@ No Git? Click the green **Code** button above → **Download ZIP**, unzip it, op
 | <img src="screenshots/menu_de.png" width="400"> | <img src="screenshots/fase1.png" width="400"> |
 | **Level 3 – *Motos apressadas*** | **Level 4 – *Corredor de onibus*** |
 | <img src="screenshots/fase3.png" width="400"> | <img src="screenshots/fase4.png" width="400"> |
-| **Level 5 – *Avenida maluca*** | **Victory with your time** |
-| <img src="screenshots/fase5.png" width="400"> | <img src="screenshots/vitoria.png" width="400"> |
-| **Game Over** | **Best time on the menu** |
-| <img src="screenshots/gameover.png" width="400"> | <img src="screenshots/menu_com_recorde.png" width="400"> |
+| **Level 5 – *Avenida maluca*** | **Level 6 – *Engarrafamento*** |
+| <img src="screenshots/fase5.png" width="400"> | <img src="screenshots/fase6.png" width="400"> |
+| **Level 7 – *Contramao*** | **Level 8 – *Avenida final*** |
+| <img src="screenshots/fase7.png" width="400"> | <img src="screenshots/fase8.png" width="400"> |
+| **Victory with your time** | **Game Over** |
+| <img src="screenshots/vitoria.png" width="400"> | <img src="screenshots/gameover.png" width="400"> |
+| **Best time on the menu** | |
+| <img src="screenshots/menu_com_recorde.png" width="400"> | |
 
 ## 🤝 Contributing
 
@@ -108,6 +115,6 @@ CROSS-THE-STREET/
 
 ### 🇧🇷 Em português
 
-Jogo de arcade feito em Python com Pygame Zero: leve a formiga (rápida, 1 vida) ou o besouro (forte, 2 vidas) até o outro lado de ruas cada vez mais movimentadas, em 5 fases. O jogo tem 6 idiomas, música 8-bit, efeitos sonoros e placar de tempo. Para jogar: instale o Python 3, rode `pip install -r requirements.txt` e depois `pgzrun main.py` na pasta do projeto. Use as setas ou W A S D para andar.
+Jogo de arcade feito em Python com Pygame Zero: leve a formiga (rápida, 1 vida) ou o besouro (forte, 2 vidas) até o outro lado de ruas cada vez mais movimentadas, em 8 fases. O jogo tem 6 idiomas, música 8-bit, efeitos sonoros e placar de tempo. Para jogar: instale o Python 3, rode `pip install -r requirements.txt` e depois `pgzrun main.py` na pasta do projeto. Use as setas ou W A S D para andar.
 
 <p align="center">⭐ If you had fun, leave a star — it helps other people find the game!</p>
